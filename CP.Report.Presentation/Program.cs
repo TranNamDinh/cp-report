@@ -24,6 +24,8 @@ using CP.Report.Presentation.Job;
 using CP.Report.Presentation.Middlewares;
 using CP.Report.Presentation.Middlewares.Extensions;
 using CP.Report.Service.Common.Models;
+using CP.Report.Service.DTOs.PowerBiOptions;
+using CP.Report.Service.Services.PowerBiTokens;
 using FluentValidation;
 using MassTransit;
 using MediatR;
@@ -176,6 +178,14 @@ var connection = await factory.CreateConnectionAsync();
 // Đăng ký vào DI
 builder.Services.AddSingleton<IConnection>(connection);
 builder.Services.AddSingleton<IRabbitMqService, RabbitMqService>();
+builder.Services.Configure<PowerBiOptionDto>(
+    builder.Configuration.GetSection(PowerBiOptionDto.SectionName));
+
+builder.Services.AddMemoryCache();
+
+builder.Services.AddHttpClient();
+
+builder.Services.AddScoped<IPowerBiTokenService, PowerBiTokenService>();
 //builder.Services.AddRabbitMqMessaging(builder.Configuration);
 #endregion
 
@@ -183,13 +193,13 @@ builder.Services.AddSingleton<IRabbitMqService, RabbitMqService>();
 // Add PushNotification
 builder.Services.AddPushNotification();
 
-#region automapper
-builder.Services.AddAutoMapper(
-    typeof(CP.Report.Application.AssemblyReference).Assembly,
-    typeof(CP.Report.Service.AssemblyReference).Assembly,
-    typeof(CP.Report.Persistence.AssemblyReference).Assembly
-);
-#endregion
+//#region automapper
+//builder.Services.AddAutoMapper(
+//    typeof(CP.Report.Application.AssemblyReference).Assembly,
+//    typeof(CP.Report.Service.AssemblyReference).Assembly,
+//    typeof(CP.Report.Persistence.AssemblyReference).Assembly
+//);
+//#endregion
 
 
 #region fluent validation
