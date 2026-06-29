@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Application\Imports\**" />
+    <Compile Remove="Application\MasterDataGlc\**" />
+    <Compile Remove="Application\SerialType\**" />
+    <EmbeddedResource Remove="Application\Imports\**" />
+    <EmbeddedResource Remove="Application\MasterDataGlc\**" />
+    <EmbeddedResource Remove="Application\SerialType\**" />
+    <None Remove="Application\Imports\**" />
+    <None Remove="Application\MasterDataGlc\**" />
+    <None Remove="Application\SerialType\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Abstractions\Databases\SysDbReadContext.cs" />
+    <Compile Remove="Abstractions\Databases\SysDbWriteContext.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EPPlus" Version="8.2.1" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="FluentValidation" Version="12.0.0" />
+    <PackageReference Include="MassTransit" Version="8.5.4" />
+    <PackageReference Include="MediatR" Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Abstractions\Databases\" />
+    <Folder Include="Application\" />
+    <Folder Include="Common\Exceptions\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CP.Report.Domain\CP.Report.Domain.csproj" />
+    <ProjectReference Include="..\CP.Report.Infrastructure\CP.Report.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
