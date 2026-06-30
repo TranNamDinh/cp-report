@@ -319,6 +319,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddLocalization();
 builder.Services.AddScoped<JsonStringLocalizer>();
 builder.Services.AddScoped<IStringLocalizer, JsonStringLocalizer>();
+builder.Services.AddTransient<ISapIntegrationService, SapIntegrationService>();
 builder.Services.AddDistributedMemoryCache();
 #endregion
 
@@ -355,6 +356,19 @@ builder.Services.AddHostedService<LocalizerService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddMemoryCache();
 #endregion
+
+builder
+    .Services
+    .Scan(
+        selector => selector
+            .FromAssemblies(
+                CP.Report.Infrastructure.AssemblyReference.Assembly,
+                CP.Report.Persistence.AssemblyReference.Assembly,
+                CP.Report.Service.AssemblyReference.Assembly)
+            .AddClasses(false)
+            .UsingRegistrationStrategy(RegistrationStrategy.Skip)
+            .AsImplementedInterfaces()
+            .WithScopedLifetime());
 
 builder.Services.AddHealthChecks();
 var app = builder.Build();

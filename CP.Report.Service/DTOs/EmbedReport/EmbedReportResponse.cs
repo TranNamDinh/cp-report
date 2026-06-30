@@ -36,7 +36,7 @@ namespace CP.Report.Service.DTOs.EmbedReport
         /// <summary>
         /// Hết hạn Embed Token
         /// </summary>
-        public DateTime Expiration { get; set; }
+        public DateTimeOffset Expiration { get; set; }
 
         /// <summary>
         /// Tên report, dùng để hiển thị trên UI

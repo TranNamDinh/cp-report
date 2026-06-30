@@ -15,5 +15,7 @@ namespace CP.Report.Service.DTOs.PowerBiOptions
         public string ClientId { get; set; } = string.Empty;
 
         public string ClientSecret { get; set; } = string.Empty;
+
+        public Guid WorkspaceId { get; set; }
     }
 }

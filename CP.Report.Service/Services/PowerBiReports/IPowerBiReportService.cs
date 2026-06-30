@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CP.Report.Service.DTOs.EmbedReport;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,10 +9,10 @@ namespace CP.Report.Service.Services.PowerBiReports
 {
     public interface IPowerBiReportService
     {
-        Task<EmbedReportResponse> GetReportAsync(string reportCode);
+        Task<EmbedReportResponse> GetReportAsync(string reportCode, CancellationToken cancellationToken);
 
         Task<EmbedReportResponse> GetReportByUserAsync(
             string reportCode,
-            long userId);
+            long reportDbId, CancellationToken cancellationToken);
     }
 }

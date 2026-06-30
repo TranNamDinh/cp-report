@@ -31,6 +31,7 @@
 
 	<ItemGroup>
 		<Folder Include="Middlewares\Attributes\" />
+		<Folder Include="NewFolder\" />
 		<Folder Include="Resources\" />
 		<Folder Include="wwwroot\Images\" />
 		<Folder Include="wwwroot\Import\" />
